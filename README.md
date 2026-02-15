@@ -1,42 +1,89 @@
-# SpriteMight Desktop
+# SpriteMight Desktop 🎨🕹️
 
-Windows desktop scaffold for a 2D sprite and image editing workflow.
+```text
++------------------------------------------------------+
+| SpriteMight                                          |
+| Windows desktop app for image cleanup + sprite prep  |
++------------------------------------------------------+
+```
 
-## Run
+SpriteMight is a Windows desktop application focused on **2D game art workflows**.  
+Right now, the project is UI-first and centers on image editing with a dedicated Chroma Key flow, while keeping a project structure that also supports sprite workflows.
+
+## What this project is about 🚀
+
+- Building a clean, desktop-style workspace for creating and managing visual asset projects.
+- Supporting two project types:
+  - `Image enhancer`
+  - `Video to sprites` (project type is available in UI; deeper video tooling is planned)
+- Providing practical editing steps for image assets:
+  - import one image
+  - pick a target color
+  - remove it with chroma key + tolerance control
+  - save/download output
+
+## Current workflow (ASCII map) 🧭
+
+```text
+[Project Hub]
+     |
+     v
+[New Project]
+  |        |
+  |        +--> [Video to sprites]  (type available)
+  |
+  +--> [Image enhancer]
+            |
+            v
+        [Import Image]
+            |
+            v
+        [Chroma Key Page]
+            |
+            +--> Pick color (eyedropper mode)
+            +--> Adjust tolerance (0..150)
+            +--> Save / Download
+```
+
+## Features included now ✅
+
+- Custom desktop frame with title bar controls
+- Top navigation with `New Project` and `Settings`
+- Project hub list in the center (name, type, last updated)
+- Vertical new-project choices
+- Editable project title (`Untitled` -> rename by double-click)
+- Click `SpriteMight` logo to return to project hub
+- Single-image import (file picker + drag-and-drop)
+- Dedicated Chroma Key page:
+  - left sidebar controls
+  - right live preview
+  - target color swatch + HEX field
+  - pick-color mode and auto chroma apply
+  - tolerance slider
+  - save and download output actions
+- Dark mode in settings
+
+## Getting started 🛠️
 
 ```bash
 npm install
 npm run start
 ```
 
-## UI Screenshot Test
+## UI screenshot test 📸
 
 ```bash
 npm run test:ui:screenshots
 ```
 
-Outputs:
-- screenshots and trace under `test-artifacts/ui-screenshots/`
+Artifacts are generated under `test-artifacts/ui-screenshots/`.
 
-## Included UI Slice
-
-- desktop app frame with custom title bar controls
-- top-bar `New Project` action
-- centered project list with details (name, type, last updated)
-- `New Project` modal with vertical options: `Video to sprites` and `Image enhancer`
-- project workspace view that replaces hub after choosing a project type
-- clicking top-left logo (`SpriteMight`) returns to Project Hub
-- editable project title (`Untitled`) via double-click rename
-- project header context with type badge and update status
-- dedicated Chroma Key page with left control sidebar and right preview
-- droplet picker mode: choose any preview color, auto-fill hex field, and auto-apply chroma
-- chroma tolerance slider (`0-150`) for removal intensity
-- import controls are removed after image load and replaced by preview
-- save and download actions appear at the bottom-right after chroma key output
-- single-image import via Windows file picker or drag-and-drop with preview
-- `Settings` modal with `Dark mode` toggle
-
-## Tech
+## Tech stack
 
 - Electron
-- HTML/CSS/Vanilla JS renderer
+- HTML, CSS, Vanilla JavaScript
+
+---
+
+Made for fast iteration on desktop 2D asset workflows.  
+`<SpriteMight />` = minimal UI + practical editing steps + room to grow.
