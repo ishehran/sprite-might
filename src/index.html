@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpriteMight Desktop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="titlebar">
+        <div class="titlebar__drag">
+          <button id="homeLogoBtn" class="titlebar__brand titlebar__brand-btn" type="button">SpriteMight</button>
+        </div>
+        <nav class="titlebar__nav" aria-label="Main navigation">
+          <button id="newProjectBtn" class="chip chip--primary" type="button">New Project</button>
+          <button id="settingsBtn" class="chip" type="button">Settings</button>
+        </nav>
+        <div class="window-controls" aria-label="Window controls">
+          <button class="window-btn" id="minBtn" type="button" aria-label="Minimize">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M5 10h10" />
+            </svg>
+          </button>
+          <button class="window-btn" id="maxBtn" type="button" aria-label="Maximize">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="5" y="5" width="10" height="10" rx="1.5" />
+            </svg>
+          </button>
+          <button class="window-btn window-btn--close" id="closeBtn" type="button" aria-label="Close">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M6 6l8 8M14 6l-8 8" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <main class="workspace">
+          <section class="projects-home view" id="projectsHome">
+            <p class="eyebrow">Project Hub</p>
+            <h2>Your projects</h2>
+            <p class="projects-home__intro">
+              Create a new project from the top bar. Each project shows its type and last updated time.
+            </p>
+
+            <div class="projects-list-shell" aria-label="Project list">
+              <div class="projects-list-head">
+                <span>Name</span>
+                <span>Type</span>
+                <span>Last updated</span>
+              </div>
+              <ul class="project-list" id="projectList"></ul>
+              <p class="projects-empty" id="projectsEmpty">No projects yet. Use New Project to start.</p>
+            </div>
+          </section>
+
+          <section class="editor-view view is-hidden" id="editorView">
+            <div class="editor-header">
+              <div class="editor-header__left">
+                <div class="project-name-wrap">
+                  <h2 class="project-title" id="projectTitleDisplay" title="Double click to rename">Untitled</h2>
+                  <input
+                    id="projectTitleInput"
+                    class="project-title-input is-hidden"
+                    type="text"
+                    maxlength="80"
+                    value="Untitled"
+                    aria-label="Project name"
+                  />
+                </div>
+              </div>
+              <div class="editor-header__meta">
+                <span id="projectTypeBadge" class="editor-badge">Image editor</span>
+                <span id="projectStatusText" class="editor-status">Updated just now</span>
+              </div>
+            </div>
+
+            <div class="editor-layout">
+              <aside class="editor-tools" aria-label="Tools">
+                <button id="chromaKeyBtn" class="tool-item tool-item--icon" type="button" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 3l13 13-2.5 2.5L5.5 5.5z" />
+                    <path d="M10 10l-3 3a2.8 2.8 0 0 0 4 4l3-3" />
+                    <path d="M4 20h7" />
+                  </svg>
+                  <span>Chroma Key</span>
+                </button>
+                <button class="tool-item" type="button" disabled>Make Logo</button>
+              </aside>
+
+              <section class="editor-canvas" aria-label="Import canvas">
+                <div id="importDropzone" class="import-dropzone" role="button" tabindex="0" aria-label="Import image">
+                  <button id="importImageBtn" class="import-btn import-control" type="button">Import</button>
+                  <p class="import-copy import-control" id="importStatusText">Import one image to start editing.</p>
+                  <p id="importHelperText" class="import-helper import-control">Or drag and drop a single image file here</p>
+                  <img id="importedImagePreview" class="import-preview is-hidden" alt="Imported project image preview" />
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section class="chroma-view view is-hidden" id="chromaView">
+            <div class="chroma-layout">
+              <aside class="chroma-sidebar">
+                <button id="chromaBackBtn" class="ghost-btn chroma-back-btn" type="button">Back</button>
+
+                <p class="chroma-label">Target Color</p>
+                <div class="chroma-target-row">
+                  <span id="chromaColorSwatch" class="chroma-color-swatch" aria-label="Selected target color"></span>
+                  <input id="chromaHexField" class="chroma-hex-input" type="text" value="#010101" readonly />
+                </div>
+
+                <div class="chroma-action-slot">
+                  <button id="pickChromaBtn" class="chroma-pick-btn" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z" />
+                    </svg>
+                    <span>Pick the Color</span>
+                  </button>
+                  <button id="cancelChromaPickBtn" class="chroma-cancel-btn is-hidden" type="button">Cancel Chroma Key</button>
+                </div>
+                <p class="chroma-hint">
+                  <span class="chroma-hint__icon" aria-hidden="true">></span>
+                  Click a preview color.
+                </p>
+
+                <p class="chroma-tolerance-title">Tolerance: <span id="chromaToleranceValue">79</span></p>
+                <input id="chromaTolerance" class="chroma-slider" type="range" min="0" max="150" value="79" />
+                <div class="chroma-scale">
+                  <span>Precise (0)</span>
+                  <span>Aggressive (150)</span>
+                </div>
+
+              </aside>
+
+              <section class="chroma-preview-pane">
+                <div id="chromaPreviewFrame" class="chroma-preview-frame">
+                  <img id="chromaPreviewImage" class="chroma-preview-image" alt="Chroma key preview image" />
+                </div>
+                <div id="chromaResultActions" class="result-actions is-hidden">
+                  <button id="saveResultBtn" class="ghost-btn result-btn" type="button">Save</button>
+                  <button id="downloadResultBtn" class="import-btn result-btn" type="button">Download</button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="new-project-overlay" id="newProjectOverlay" role="dialog" aria-modal="true" aria-labelledby="newProjectTitle">
+      <div class="new-project-modal">
+        <p class="new-project-kicker">New Project</p>
+        <h2 id="newProjectTitle">Choose a project type</h2>
+        <div class="new-project-options">
+          <button class="new-project-option" type="button" data-project-type="video">
+            <span class="new-project-option__title">Video to sprites</span>
+            <span class="new-project-option__copy">Import clips, trim ranges, crop frames, then export sprite sheets.</span>
+          </button>
+          <button class="new-project-option" type="button" data-project-type="image">
+            <span class="new-project-option__title">Image enhancer</span>
+            <span class="new-project-option__copy">Clean, sharpen, and prepare image assets for game-ready output.</span>
+          </button>
+        </div>
+        <button id="cancelNewProjectBtn" class="ghost-btn" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <div class="settings-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-modal">
+        <p class="settings-kicker">Settings</p>
+        <h2 id="settingsTitle">Appearance</h2>
+        <div class="settings-option">
+          <div>
+            <p class="settings-option__title">Dark mode</p>
+            <p class="settings-option__copy">Switch the interface to a darker color theme.</p>
+          </div>
+          <label class="toggle-switch" aria-label="Enable dark mode">
+            <input id="darkModeToggle" type="checkbox" />
+            <span class="toggle-switch__track">
+              <span class="toggle-switch__thumb"></span>
+            </span>
+          </label>
+        </div>
+        <button id="closeSettingsBtn" class="ghost-btn" type="button">Done</button>
+      </div>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
